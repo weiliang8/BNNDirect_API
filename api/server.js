@@ -6,15 +6,15 @@ const rateLimit = require('express-rate-limit')
 const hpp = require('hpp')
 const cors = require('cors');
 const sanitizer = require("perfect-express-sanitizer");
-const errorHandler = require("./middleware/error");
+const errorHandler = require("../middleware/error");
 const app = express();
 
 // LOAD ENV VARIABLES
 dotenv.config({ path: `${__dirname}/config/config.env` });
 
 // ROUTE FILE
-const result = require("./routes/resultRouter")
-const checkHealth = require("./routes/checkHealthRouter");
+const result = require("../routes/resultRouter")
+const checkHealth = require("../routes/checkHealthRouter");
 
 // BODY PARSER
 app.use(express.json());
