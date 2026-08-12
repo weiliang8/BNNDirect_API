@@ -21,7 +21,6 @@ exports.getResults = async (req, res) => {
     const params = new URLSearchParams({
       q: title,
       count: "10",
-      country: "sg",
       search_lang: "en",
     });
 
