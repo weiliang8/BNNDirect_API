@@ -39,7 +39,7 @@ app.use(
     sql: true,
   })
 );
-
+app.set('trust proxy', 1);
 // RATE LIMITING 
 const limiter = rateLimit({
   windowMs : 10*60*1000, //10mins
