@@ -7,6 +7,7 @@ const hpp = require('hpp')
 const cors = require('cors');
 const sanitizer = require("perfect-express-sanitizer");
 const errorHandler = require("../middleware/error");
+const path = require("path");
 const app = express();
 
 // LOAD ENV VARIABLES
