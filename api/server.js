@@ -62,7 +62,7 @@ app.options('/*', (_, res) => {
 });
 
 // MOUNT ROUTER
-app.use("/api/googleResult",result)
+app.use("/api/search",result)
 app.use("/api/checkHealth",checkHealth)
 
 app.use(errorHandler);
