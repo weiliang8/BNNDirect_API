@@ -10,7 +10,9 @@ const errorHandler = require("../middleware/error");
 const app = express();
 
 // LOAD ENV VARIABLES
-dotenv.config({ path: `${__dirname}/config/config.env` });
+dotenv.config({
+  path: path.join(__dirname, "../config/config.env")
+});
 
 // ROUTE FILE
 const result = require("../routes/resultRouter")
@@ -79,3 +81,5 @@ process.on("unhandledRejection", (err, promise) => {
     // CLOSE SERVER & EXIT PROCESS
     server.close(() => process.exit(1));
   });
+
+  module.exports = app;
