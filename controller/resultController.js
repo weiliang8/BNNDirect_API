@@ -47,8 +47,22 @@ exports.getResults = async (req, res) => {
         snippet: item.description,
       })) || [];
 
+    // The BNNDirect extension reads `result` and `titleAccuracy`.
+    // With no results, accuracy 0 makes it show "Article Match Not Found".
+    let result = { title: "", url: "" };
+    let titleAccuracy = 0;
+    for (const item of results) {
+      const accuracy = titleMatchAccuracy(title, item.title);
+      if (accuracy > titleAccuracy) {
+        result = { title: item.title, url: item.link };
+        titleAccuracy = accuracy;
+      }
+    }
+
     return res.status(200).json({
       success: true,
+      result,
+      titleAccuracy,
       count: results.length,
       results,
     });

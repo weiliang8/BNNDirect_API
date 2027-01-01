@@ -63,6 +63,7 @@ app.options('/*', (_, res) => {
 
 // MOUNT ROUTER
 app.use("/api/search",result)
+app.use("/api/googleResult",result) // old address, used by existing extension installs
 app.use("/api/checkHealth",checkHealth)
 
 app.use(errorHandler);
