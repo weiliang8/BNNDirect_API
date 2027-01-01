@@ -19,7 +19,7 @@ exports.getResults = async (req, res) => {
     }
 
     const params = new URLSearchParams({
-      q: title,
+      q: `${title} site:bnnbloomberg.ca`,
       count: "10",
       search_lang: "en",
     });
